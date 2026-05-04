@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roca Group — Building with Clarity and Confidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--cream:#FAF8F4;
+--warm-white:#F5F2EC;
+--ink:#1A1814;
+--ink-60:rgba(26,24,20,0.6);
+--ink-30:rgba(26,24,20,0.3);
+--ink-10:rgba(26,24,20,0.08);
+--gold:#B8935A;
+--gold-light:#D4AA73;
+--serif:'Cormorant Garamond',Georgia,serif;
+--sans:'DM Sans',sans-serif;
+--nav-h:72px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden;cursor:none}
+
+.cursor{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transition:transform .15s ease}
+.cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transition:transform .4s cubic-bezier(.23,1,.32,1),opacity .3s}
+.cursor-ring.hide{opacity:0}
+
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;mix-blend-mode:normal}
+nav::before{content:'';position:absolute;inset:0;background:var(--cream);opacity:0;transition:opacity .4s}
+nav.scrolled::before{opacity:.96;backdrop-filter:blur(12px)}
+.nav-logo{font-family:var(--serif);font-size:28px;font-weight:300;letter-spacing:.02em;color:var(--ink);text-decoration:none;position:relative;z-index:1}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:36px;position:relative;z-index:1}
+.nav-links a{font-size:13px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;opacity:.7;transition:opacity .3s}
+.nav-links a:hover{opacity:1}
+.nav-cta{border:1px solid var(--gold);color:var(--gold);padding:10px 24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:all .3s;position:relative;overflow:hidden}
+.nav-cta::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.nav-cta:hover::before{transform:translateX(0)}
+.nav-cta span{position:relative;z-index:1;transition:color .35s}
+.nav-cta:hover span{color:var(--cream)}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:flex-end;padding:140px 64px 80px;position:relative;z-index:2}
+.hero-right{position:relative;overflow:hidden}
+.hero-img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.8s cubic-bezier(.23,1,.32,1)}
+.hero-img.loaded{transform:scale(1)}
+.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--cream) 0%,transparent 40%)}
+.hero-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:32px;opacity:0;transform:translateY(16px);animation:fadeUp .8s .3s forwards}
+.hero-title{font-family:var(--serif);font-size:clamp(52px,6vw,88px);font-weight:300;line-height:1.05;letter-spacing:-.01em;margin-bottom:32px;opacity:0;transform:translateY(24px);animation:fadeUp .9s .5s forwards}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-body{font-size:15px;line-height:1.8;color:var(--ink-60);max-width:400px;margin-bottom:52px;opacity:0;transform:translateY(20px);animation:fadeUp .8s .7s forwards}
+.hero-actions{display:flex;align-items:center;gap:32px;opacity:0;transform:translateY(20px);animation:fadeUp .8s .9s forwards}
+.btn-primary{background:var(--gold);color:var(--cream);padding:14px 36px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:12px;transition:all .3s}
+.btn-primary svg{transition:transform .3s}
+.btn-primary:hover svg{transform:translateX(4px)}
+.btn-primary:hover{background:var(--ink)}
+.btn-ghost{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);opacity:.6;transition:opacity .3s;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{opacity:1}
+.hero-scroll{position:absolute;bottom:48px;right:48px;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;animation:fadeIn .8s 1.2s forwards;z-index:10}
+.hero-scroll span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-60);writing-mode:vertical-rl}
+.scroll-line{width:1px;height:64px;background:var(--ink-30);position:relative;overflow:hidden}
+.scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--gold);animation:scrollLine 1.8s 1.5s ease-in-out infinite}
+
+.divider{width:48px;height:1px;background:var(--gold);margin-bottom:24px}
+
+section{padding:120px 64px}
+.section-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.section-title{font-family:var(--serif);font-size:clamp(38px,4vw,60px);font-weight:300;line-height:1.1;letter-spacing:-.01em}
+.section-title em{font-style:italic}
+
+.approach{background:var(--warm-white);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.approach-left{}
+.approach-intro{font-size:15px;line-height:1.9;color:var(--ink-60);margin-top:24px;max-width:420px}
+.approach-link{display:inline-flex;align-items:center;gap:10px;margin-top:36px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none;transition:gap .3s}
+.approach-link:hover{gap:16px}
+.pillars{display:flex;flex-direction:column;gap:0}
+.pillar{padding:32px 0;border-bottom:1px solid var(--ink-10);display:flex;gap:32px;align-items:flex-start;transition:all .4s;cursor:default}
+.pillar:first-child{border-top:1px solid var(--ink-10)}
+.pillar-num{font-family:var(--serif);font-size:13px;color:var(--gold);opacity:.7;margin-top:4px;flex-shrink:0;width:24px}
+.pillar-content h3{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:10px}
+.pillar-content p{font-size:14px;line-height:1.8;color:var(--ink-60)}
+.pillar:hover{padding-left:12px}
+
+.sectors{background:var(--ink);padding:120px 64px}
+.sectors .section-label{color:var(--gold)}
+.sectors .section-title{color:var(--cream)}
+.sectors-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:64px}
+.sector-card{position:relative;aspect-ratio:.75;overflow:hidden;cursor:pointer}
+.sector-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(40%);transition:all .6s cubic-bezier(.23,1,.32,1)}
+.sector-card:hover img{transform:scale(1.06);filter:grayscale(0%)}
+.sector-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,24,20,.85) 0%,transparent 60%);display:flex;align-items:flex-end;padding:24px 20px}
+.sector-card-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream);font-weight:400}
+.sector-card-icon{position:absolute;top:20px;right:20px;width:36px;height:36px;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
+.sector-card-icon svg{width:16px;height:16px;stroke:rgba(255,255,255,.7);fill:none}
+
+.projects{background:var(--cream)}
+.projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px}
+.projects-tabs{display:flex;gap:2px;margin-bottom:52px}
+.tab{padding:12px 28px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink-10);background:transparent;cursor:pointer;transition:all .3s;font-family:var(--sans)}
+.tab.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.project-card{cursor:pointer}
+.project-img{aspect-ratio:4/3;overflow:hidden;margin-bottom:20px}
+.project-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.23,1,.32,1);filter:grayscale(20%)}
+.project-card:hover .project-img img{transform:scale(1.05);filter:grayscale(0%)}
+.project-name{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:6px}
+.project-meta{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60);display:flex;gap:16px}
+.project-meta span::before{content:'—';margin-right:8px;color:var(--gold)}
+.project-meta span:first-child::before{display:none}
+.view-all{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:gap .3s}
+.view-all:hover{gap:14px}
+
+.testimonial{background:var(--warm-white);display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:center}
+.testimonial-marks{font-family:var(--serif);font-size:120px;font-weight:300;color:var(--gold);line-height:.8;opacity:.3}
+.testimonial-quote{font-family:var(--serif);font-size:clamp(22px,2.5vw,34px);font-weight:300;line-height:1.5;color:var(--ink);margin-bottom:32px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:20px}
+.author-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(30%)}
+.author-name{font-size:15px;font-weight:500}
+.author-role{font-size:13px;color:var(--ink-60);margin-top:3px}
+.badges{display:flex;gap:24px;margin-top:48px;padding-top:48px;border-top:1px solid var(--ink-10)}
+.badge{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-60)}
+.badge svg{width:40px;height:40px;fill:none;stroke:var(--ink-30)}
+
+.contact-strip{background:var(--ink);padding:80px 64px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:48px}
+.contact-title{font-family:var(--serif);font-size:clamp(32px,4vw,52px);font-weight:300;color:var(--cream);line-height:1.1}
+.contact-title em{font-style:italic;color:var(--gold)}
+.contact-info{display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+.contact-detail{display:flex;align-items:center;gap:12px;color:rgba(250,248,244,.6);font-size:14px}
+.contact-detail svg{width:16px;height:16px;stroke:var(--gold);fill:none;flex-shrink:0}
+.btn-gold{background:var(--gold);color:var(--cream);padding:16px 40px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-block;margin-top:24px;transition:all .3s;white-space:nowrap}
+.btn-gold:hover{background:var(--gold-light)}
+
+footer{background:var(--ink);padding:60px 64px 40px;border-top:1px solid rgba(250,248,244,.08)}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+.footer-logo{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--cream);margin-bottom:16px}
+.footer-logo span{color:var(--gold)}
+.footer-tagline{font-size:13px;color:rgba(250,248,244,.4);line-height:1.7;max-width:220px}
+.footer-col-title{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.footer-links{display:flex;flex-direction:column;gap:12px}
+.footer-links a{font-size:13px;color:rgba(250,248,244,.5);text-decoration:none;transition:color .3s}
+.footer-links a:hover{color:var(--cream)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;border-top:1px solid rgba(250,248,244,.08)}
+.footer-copy{font-size:12px;color:rgba(250,248,244,.3)}
+.social-links{display:flex;gap:20px}
+.social-links a{width:36px;height:36px;border:1px solid rgba(250,248,244,.15);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.social-links a:hover{border-color:var(--gold);background:var(--gold)}
+.social-links a svg{width:14px;height:14px;fill:rgba(250,248,244,.5);transition:fill .3s}
+.social-links a:hover svg{fill:var(--cream)}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.23,1,.32,1),transform .8s cubic-bezier(.23,1,.32,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes scrollLine{0%{top:-100%}50%{top:0}100%{top:100%}}
+
+@media(max-width:1024px){
+.hero{grid-template-columns:1fr}
+.hero-right{height:50vh;order:-1}
+.hero-img-overlay{background:linear-gradient(to bottom,transparent 50%,var(--cream))}
+.approach{grid-template-columns:1fr;gap:48px}
+.sectors-grid{grid-template-columns:repeat(3,1fr)}
+.projects-grid{grid-template-columns:repeat(2,1fr)}
+.contact-strip{grid-template-columns:1fr;gap:32px}
+.contact-info{align-items:flex-start}
+.footer-top{grid-template-columns:1fr 1fr}
+nav{padding:0 24px}
+section{padding:80px 32px}
+.sectors{padding:80px 32px}
+.contact-strip{padding:64px 32px}
+footer{padding:48px 32px 32px}
+}
+@media(max-width:640px){
+.hero-left{padding:100px 24px 60px}
+.sectors-grid{grid-template-columns:repeat(2,1fr)}
+.projects-grid{grid-template-columns:1fr}
+.testimonial{grid-template-columns:1fr}
+.footer-top{grid-template-columns:1fr}
+.projects-header{flex-direction:column;align-items:flex-start;gap:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">roca<span>.</span></a>
+  <div class="nav-links">
+    <a href="#approach">Our Approach</a>
+    <a href="#sectors">Our Sectors</a>
+    <a href="#projects">Our Projects</a>
+    <a href="#contact">Contact Us</a>
+    <a href="#contact" class="nav-cta"><span>Get in Touch</span></a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-label">Est. 2008 — Construction Excellence</div>
+    <h1 class="hero-title">Building with<br><em>clarity</em> and<br>confidence</h1>
+    <p class="hero-body">Roca Group is a construction partner delivering high-quality projects with integrity, precision and a people-first approach.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">
+        Our Projects
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 3l4 4-4 4"/></svg>
+      </a>
+      <a href="#approach" class="btn-ghost">Our Approach →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-overlay"></div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80" alt="Modern commercial building" id="heroImg">
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="approach-left reveal">
+    <div class="section-label">Our Approach</div>
+    <h2 class="section-title">Thoughtful<br>construction.<br><em>Built to last.</em></h2>
+    <p class="approach-intro">We bring precision, people, and purpose to every project. From ground-breaking to hand-over, our commitment to responsible construction shapes spaces that endure.</p>
+    <a href="#" class="approach-link">Explore our approach <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h12M9 4l4 4-4 4"/></svg></a>
+  </div>
+  <div class="pillars">
+    <div class="pillar reveal reveal-delay-1">
+      <div class="pillar-num">01</div>
+      <div class="pillar-content">
+        <h3>People First</h3>
+        <p>We build strong relationships through collaboration, respect and clear communication at every stage of the build.</p>
+      </div>
+    </div>
+    <div class="pillar reveal reveal-delay-2">
+      <div class="pillar-num">02</div>
+      <div class="pillar-content">
+        <h3>Precision Delivered</h3>
+        <p>Attention to detail and disciplined execution ensure quality in every build, on time and on budget.</p>
+      </div>
+    </div>
+    <div class="pillar reveal reveal-delay-3">
+      <div class="pillar-num">03</div>
+      <div class="pillar-content">
+        <h3>Built Sustainably</h3>
+        <p>We create enduring value through responsible construction and sustainable practices that protect the future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sectors" id="sectors">
+  <div class="reveal">
+    <div class="section-label">Our Sectors</div>
+    <h2 class="section-title" style="color:var(--cream)">Expertise across<br><em>every build.</em></h2>
+  </div>
+  <div class="sectors-grid" style="margin-top:64px">
+    <div class="sector-card reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=75" alt="Commercial">
+      <div class="sector-card-overlay"><span class="sector-card-label">Commercial</span></div>
+      <div class="sector-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="1"/><path d="M8 21V10h8v11"/></svg></div>
+    </div>
+    <div class="sector-card reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=75" alt="Residential">
+      <div class="sector-card-overlay"><span class="sector-card-label">Residential</span></div>
+      <div class="sector-card-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+    </div>
+    <div class="sector-card reveal reveal-delay-3">
+      <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=75" alt="Healthcare">
+      <div class="sector-card-overlay"><span class="sector-card-label">Healthcare</span></div>
+      <div class="sector-card-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v8M8 12h8"/></svg></div>
+    </div>
+    <div class="sector-card reveal reveal-delay-4">
+      <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=600&q=75" alt="Industrial">
+      <div class="sector-card-overlay"><span class="sector-card-label">Industrial</span></div>
+      <div class="sector-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+    </div>
+    <div class="sector-card reveal reveal-delay-4">
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=75" alt="Education">
+      <div class="sector-card-overlay"><span class="sector-card-label">Education</span></div>
+      <div class="sector-card-icon"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l8-7 8 7v10"/></svg></div>
+    </div>
+  </div>
+  <div style="margin-top:40px;text-align:right">
+    <a href="#" class="view-all" style="color:var(--gold)">View all sectors →</a>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="projects-header reveal">
+    <div>
+      <div class="section-label">Featured Projects</div>
+      <h2 class="section-title">Current &<br><em>Completed</em> Projects</h2>
+    </div>
+  </div>
+  <div class="projects-tabs reveal">
+    <button class="tab active" onclick="switchTab(this,'current')">Current Projects</button>
+    <button class="tab" onclick="switchTab(this,'completed')">Completed Projects</button>
+  </div>
+  <div class="projects-grid" id="currentProjects">
+    <div class="project-card reveal">
+      <div class="project-img"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=75" alt="Riverside Commercial"></div>
+      <div class="project-name">Riverside Commercial</div>
+      <div class="project-meta"><span>Office Development</span><span>Melbourne, VIC</span></div>
+    </div>
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-img"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=75" alt="Greenfield Health Hub"></div>
+      <div class="project-name">Greenfield Health Hub</div>
+      <div class="project-meta"><span>Healthcare</span><span>Hawthorn, VIC</span></div>
+    </div>
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-img"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=75" alt="Harbourview Residences"></div>
+      <div class="project-name">Harbourview Residences</div>
+      <div class="project-meta"><span>Multi-Residential</span><span>Sydney, NSW</span></div>
+    </div>
+  </div>
+  <div class="projects-grid" id="completedProjects" style="display:none">
+    <div class="project-card reveal">
+      <div class="project-img"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=800&q=75" alt="Midtown Office Tower"></div>
+      <div class="project-name">Midtown Office Tower</div>
+      <div class="project-meta"><span>Commercial</span><span>Completed 2023</span></div>
+    </div>
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-img"><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=75" alt="Stability Industrial Estate"></div>
+      <div class="project-name">Stability Industrial Estate</div>
+      <div class="project-meta"><span>Industrial</span><span>Completed 2022</span></div>
+    </div>
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=75" alt="Northside College"></div>
+      <div class="project-name">Northside College</div>
+      <div class="project-meta"><span>Education</span><span>Completed 2021</span></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:52px" class="reveal">
+    <a href="#" class="view-all">View all projects →</a>
+  </div>
+</section>
+
+<section class="testimonial" id="testimonial">
+  <div class="reveal">
+    <div class="testimonial-marks">&ldquo;</div>
+  </div>
+  <div class="reveal reveal-delay-1">
+    <p class="testimonial-quote">Roca Group brought clarity, expertise and calm to every stage of our project. The results speak for themselves.</p>
+    <div class="testimonial-author">
+      <img class="author-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&q=80" alt="James Whitfield">
+      <div>
+        <div class="author-name">James Whitfield</div>
+        <div class="author-role">Development Director — Whitfield Property Group</div>
+      </div>
+    </div>
+    <div class="badges">
+      <div class="badge">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke-width="1.5"/><path d="M20 10v10l6 4" stroke-width="1.5"/></svg>
+        <span>Master Builders</span>
+      </div>
+      <div class="badge">
+        <svg viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="2" stroke-width="1.5"/><path d="M14 20l4 4 8-8" stroke-width="1.5"/></svg>
+        <span>ISO 9001</span>
+      </div>
+      <div class="badge">
+        <svg viewBox="0 0 40 40"><polygon points="20,6 25,16 37,17 28,26 30,38 20,32 10,38 12,26 3,17 15,16" stroke-width="1.5"/></svg>
+        <span>Achievement Award</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-strip" id="contact">
+  <div class="reveal">
+    <p style="font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:20px">Let's Build Together</p>
+    <h2 class="contact-title">Let's build something<br><em>great</em> together.</h2>
+    <p style="color:rgba(250,248,244,.5);font-size:14px;margin-top:16px">Talk to our team about your next project.</p>
+  </div>
+  <div class="contact-info reveal reveal-delay-1">
+    <div class="contact-detail">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      02 8123 4567
+    </div>
+    <div class="contact-detail">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      hello@rocagroup.com.au
+    </div>
+    <a href="#" class="btn-gold">Get in Touch →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">roca<span>.</span></div>
+      <p class="footer-tagline">Building with clarity and confidence since 2008.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        <a href="#">About Us</a>
+        <a href="#">Our Team</a>
+        <a href="#">Careers</a>
+        <a href="#">Safety</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Approach</div>
+      <div class="footer-links">
+        <a href="#">Our Process</a>
+        <a href="#">Safety</a>
+        <a href="#">Sustainability</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Sectors</div>
+      <div class="footer-links">
+        <a href="#">Commercial</a>
+        <a href="#">Residential</a>
+        <a href="#">Healthcare</a>
+        <a href="#">Industrial</a>
+        <a href="#">Education</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact Us</div>
+      <div class="footer-links">
+        <a href="#">02 8123 4567</a>
+        <a href="#">hello@rocagroup.com.au</a>
+        <a href="#">Level 5, 60 Collins St<br>Melbourne, VIC 3000</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Roca Group. All rights reserved.</div>
+    <div style="display:flex;align-items:center;gap:24px">
+      <a href="#" style="font-size:12px;color:rgba(250,248,244,.3);text-decoration:none">Privacy Policy</a>
+      <a href="#" style="font-size:12px;color:rgba(250,248,244,.3);text-decoration:none">Terms & Conditions</a>
+      <div class="social-links">
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+mx=e.clientX;my=e.clientY;
+cursor.style.transform=`translate(${mx-4}px,${my-4}px)`;
+});
+function animRing(){
+rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+requestAnimationFrame(animRing);
+}animRing();
+document.querySelectorAll('a,button,.sector-card,.project-card,.pillar').forEach(el=>{
+el.addEventListener('mouseenter',()=>{cursor.style.transform+=` scale(2.5)`;ring.classList.add('hide')});
+el.addEventListener('mouseleave',()=>{cursor.style.transform=cursor.style.transform.replace(' scale(2.5)','');ring.classList.remove('hide')});
+});
+
+window.addEventListener('scroll',()=>{
+document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40);
+});
+
+document.getElementById('heroImg').addEventListener('load',function(){this.classList.add('loaded')});
+document.getElementById('heroImg').src=document.getElementById('heroImg').src;
+
+const obs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function switchTab(btn,tab){
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById('currentProjects').style.display=tab==='current'?'grid':'none';
+document.getElementById('completedProjects').style.display=tab==='completed'?'grid':'none';
+}
+</script>
+</body>
+</html>
